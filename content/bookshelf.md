@@ -17,13 +17,13 @@ If you have any recommendations, feel free to drop a [note](mailto:ankit@nezubn.
 ---
 
 ### Currently reading 
-- [Bad Blood, John Carreyrou](https://amzn.to/350uM7k) 
 - [A Brief History of Time](https://amzn.to/3YJ3nh4)
 - [A man called Ove](https://amzn.to/3Em2fHQ)
 - [The Creactive Act](https://amzn.to/3I78TTw)
 - [Chip War](https://amzn.to/45kAVI1)
 - [Designing Data Intensive Applications](https://amzn.to/4fEbFjr)
 - The Order of Time
+- Becoming Steve Jobs
 
 ### Biographies & Start-up Stories
 - [Steve Jobs, Walter Isaacson](https://amzn.to/3p5DtV0)
