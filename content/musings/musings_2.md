@@ -1,5 +1,5 @@
 ---
-title: Musings 2
+title: Musings 2 — Catching up on coding agents and CUDA
 date: 2025-05-24
 ---
 
