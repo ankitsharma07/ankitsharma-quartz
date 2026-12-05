@@ -167,7 +167,7 @@ export default ((userOpts?: Partial<Options>) => {
     )
   }
 
-  Explorer.css = style
+  Explorer.css = [style, ...(opts.additionalContent ?? []).flatMap((component: QuartzComponent) => component.css ?? [])]
   Explorer.afterDOMLoaded = concatenateResources(script, overflowListAfterDOMLoaded)
   return Explorer
 }) satisfies QuartzComponentConstructor
