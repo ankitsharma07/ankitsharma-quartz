@@ -30,6 +30,21 @@ li.section-li {
   }
 }
 
+@media all and ($mobile) {
+  .grouped-page-list li.section-li > .section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+
+    & > .desc {
+      grid-row: 1;
+    }
+
+    & > .meta {
+      margin: 0;
+    }
+  }
+}
+
 // modifications in popover context
 .popover .section {
   grid-template-columns: 8em 3fr 1fr !important;
