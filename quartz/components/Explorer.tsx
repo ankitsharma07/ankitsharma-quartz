@@ -82,6 +82,7 @@ export default ((userOpts?: Partial<Options>) => {
           type="button"
           class="explorer-toggle mobile-explorer hide-until-loaded"
           data-mobile={true}
+          aria-haspopup="dialog"
           aria-label="Navigation"
           aria-controls={id}
         >
@@ -121,7 +122,7 @@ export default ((userOpts?: Partial<Options>) => {
           </svg>
         </button>
         <button type="button" class="sheet-backdrop" tabIndex={-1} aria-label="Close navigation" />
-        <div id={id} class="explorer-content" role="group">
+        <div id={id} class="explorer-content" role="group" tabIndex={-1}>
           <div class="sheet-header"></div>
           <div class="sheet-content">
             <OverflowList class="explorer-ul" />

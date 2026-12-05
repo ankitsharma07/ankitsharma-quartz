@@ -222,7 +222,7 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
 .explorer {
   @media all and ($mobile) {
     &, &.collapsed {
-      flex: 0 0 34px;
+      flex: 0 0 44px;
     }
 
     .sheet-backdrop {
@@ -244,6 +244,7 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
     &.collapsed > .explorer-content {
       transform: translateY(100%);
       visibility: hidden;
+      transition-property: transform, visibility;
     }
 
     .explorer-content {
@@ -254,7 +255,7 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
       margin: 0;
       background-color: var(--light);
       transform: translateY(var(--sheet-offset, 33.333333%));
-      transition: transform 240ms cubic-bezier(.2,.75,.25,1), visibility 240ms;
+      transition: transform 240ms cubic-bezier(.2,.75,.25,1);
       overflow: hidden;
       padding: 0;
       height: 90dvh;
@@ -310,7 +311,9 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
 
     .mobile-explorer {
       margin: 0;
-      padding: 5px;
+      width: 44px;
+      height: 44px;
+      justify-content: center;
       z-index: 101;
 
       .lucide-chevron-up {

@@ -49,12 +49,42 @@ function setupSheet(explorer: HTMLElement) {
     sheet.style.removeProperty("--sheet-offset")
   }
 
+  const background = new Set<HTMLElement>()
+  function restoreBackground() {
+    for (const element of background) element.inert = false
+    background.clear()
+  }
+
   function setOpen(open: boolean) {
     stopDrag()
     explorer.classList.toggle("collapsed", !open)
     for (const button of buttons) button.setAttribute("aria-expanded", String(open))
     document.documentElement.classList.toggle("mobile-no-scroll", mobile && open)
+    sheet.inert = !open
     if (!open) sheet.classList.remove("sheet-full")
+    if (mobile && open) {
+      explorer.setAttribute("role", "dialog")
+      explorer.setAttribute("aria-modal", "true")
+      explorer.setAttribute("aria-label", "Navigation")
+      mobileButton.setAttribute("aria-label", "Close navigation")
+      // Keep the sheet and its close button interactive, including for screen readers.
+      for (let node: HTMLElement | null = explorer; node && node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement!.children) {
+          if (sibling instanceof HTMLElement && sibling !== node && !sibling.inert) {
+            sibling.inert = true
+            background.add(sibling)
+          }
+        }
+      }
+      const initialFocus = sheet.querySelector<HTMLElement>("a[href], button") ?? sheet
+      initialFocus.focus({ preventScroll: true })
+    } else {
+      restoreBackground()
+      explorer.removeAttribute("role")
+      explorer.removeAttribute("aria-modal")
+      explorer.removeAttribute("aria-label")
+      mobileButton.setAttribute("aria-label", "Navigation")
+    }
   }
 
   setOpen(!mobile)
@@ -67,8 +97,24 @@ function setupSheet(explorer: HTMLElement) {
     mobileButton.focus({ preventScroll: true })
   }
   backdrop.addEventListener("click", dismiss, options)
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && mobile && !explorer.classList.contains("collapsed")) dismiss()
+  explorer.addEventListener("keydown", (event) => {
+    if (!mobile || explorer.classList.contains("collapsed")) return
+    if (event.key === "Escape") {
+      event.stopPropagation()
+      dismiss()
+    }
+    if (event.key === "Tab") {
+      const links = Array.from(sheet.querySelectorAll<HTMLElement>("a[href], button:not(:disabled)"))
+        .filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0)
+      const last = links.at(-1) ?? mobileButton
+      if (event.shiftKey && document.activeElement === mobileButton) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        mobileButton.focus()
+      }
+    }
   }, options)
   window.addEventListener("resize", () => {
     const nowMobile = mobileButton.offsetWidth > 0
@@ -108,6 +154,7 @@ function setupSheet(explorer: HTMLElement) {
   }, options)
   window.addCleanup(() => {
     stopDrag()
+    restoreBackground()
     listeners.abort()
     document.documentElement.classList.remove("mobile-no-scroll")
   })
