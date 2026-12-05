@@ -1,5 +1,5 @@
 ---
-title: Musings 1
+title: Musings 1 — Offline maps and Bloom filters
 date: 2025-01-11
 ---
 

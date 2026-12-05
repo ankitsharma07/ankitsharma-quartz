@@ -13,6 +13,15 @@ Standard system components like NavigationStack, titleBar and toolBar and can ta
 
 In this blog post, I am addressing `glass` and `glassEffect` and how they can be used with buttons, texts and images.
 
+![SwiftUI demo comparing standard and Liquid Glass buttons, text, and checkmark icons](https://imagedelivery.net/06-B5E8Pho0XzEZbQK4Mmw/7fa355f8-83f6-4a44-20a6-541a7ffb1200/public)
+
+For a standard SwiftUI button, the glass style takes one modifier:
+
+```swift
+Button("A Button") { }
+    .buttonStyle(.glass)
+```
+
 ## GlassEffect
 - Applying Liquid Glass is as easy as adding `glassEffect(_:in:isEnabled:` modifier.
 - This renders a shape behind the anchor with Liquid Glass.
@@ -23,9 +32,8 @@ In this blog post, I am addressing `glass` and `glassEffect` and how they can be
 - Apply `tint` to the glass.
 - Add `interactive` to make them react to touch and pointer interactions.
 
-> In buttons, we can apply `.buttonStyle(.glass)` directly, instead of using `.glassEffect()`.
+## Full SwiftUI example
 
-An example
 ``` swift
 import SwiftUI
 
@@ -134,10 +142,6 @@ struct GlassView: View {
     GlassView()
 }
 ```
-
-This outputs glass effect across buttons, texts and images.
-![liquid glass](https://imagedelivery.net/06-B5E8Pho0XzEZbQK4Mmw/7fa355f8-83f6-4a44-20a6-541a7ffb1200/public)
-
 
 ## References
 - [Glass Button Style](https://developer.apple.com/documentation/swiftui/glassbuttonstyle)

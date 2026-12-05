@@ -1,5 +1,5 @@
 ---
-title: Musings 4
+title: Musings 4 — Rebuilding my corner of the web
 date: 2025-08-23
 ---
 

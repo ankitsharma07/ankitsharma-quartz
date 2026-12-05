@@ -22,6 +22,31 @@ const recentNotes = [ Component.RecentNotes({
   }),
 ]
 
+const leftSidebar: PageLayout["left"] = [
+    Component.PageTitle(),
+    Component.MobileOnly(Component.Spacer()),
+    Component.Flex({
+        components: [
+            {
+                Component: Component.Search(),
+                grow: true,
+            },
+            { Component: Component.Darkmode() },
+        ],
+    }),
+    Component.Explorer({
+        title: "", // Remove the title text
+        folderDefaultState: "open", // Always expanded
+        filterFn: (node) => {
+            return !node.isFolder &&
+                   !node.slug.includes("/") &&
+                   node.slugSegment !== "tags" &&
+                   node.slugSegment !== "index"
+        },
+        additionalContent: recentNotes
+    }),
+]
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
     head: Component.Head(),
@@ -29,6 +54,7 @@ export const sharedPageComponents: SharedLayout = {
     afterBody: [],
     footer: Component.Footer({
         links: {
+            "Subscribe via RSS": "/index.xml",
             GitHub: "https://github.com/ankitsharma07",
             "Twitter": "https://x.com/nezubn",
             "Tags": "https://nezubn.com/tags/",
@@ -47,30 +73,7 @@ export const defaultContentPageLayout: PageLayout = {
         Component.ContentMeta(),
         Component.TagList(),
     ],
-    left: [
-        Component.PageTitle(),
-        Component.MobileOnly(Component.Spacer()),
-        Component.Flex({
-            components: [
-                {
-                    Component: Component.Search(),
-                    grow: true,
-                },
-                { Component: Component.Darkmode() },
-            ],
-        }),
-        Component.Explorer({
-            title: "", // Remove the title text
-            folderDefaultState: "open", // Always expanded
-            filterFn: (node) => {
-                return !node.isFolder &&
-                       !node.slug.includes("/") &&
-                       node.slugSegment !== "tags" &&
-                       node.slugSegment !== "index"
-            },
-            additionalContent: recentNotes
-        }),
-    ],
+    left: leftSidebar,
     right: [
         Component.TableOfContents(),
         Component.Graph(),
@@ -81,19 +84,6 @@ export const defaultContentPageLayout: PageLayout = {
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
     beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
-    left: [
-        Component.PageTitle(),
-        Component.MobileOnly(Component.Spacer()),
-        Component.Flex({
-            components: [
-                {
-                    Component: Component.Search(),
-                    grow: true,
-                },
-                { Component: Component.Darkmode() },
-            ],
-        }),
-        Component.Explorer(),
-    ],
+    left: leftSidebar,
     right: [],
 }

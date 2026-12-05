@@ -1,5 +1,5 @@
 ---
-title: Musings 3
+title: Musings 3 — Eleven years of watching WWDC
 date: 2025-06-20
 ---
 

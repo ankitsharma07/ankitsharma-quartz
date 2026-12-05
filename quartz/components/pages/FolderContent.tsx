@@ -109,6 +109,9 @@ export default ((opts?: Partial<FolderContentOptions>) => {
       <div class="popover-hint">
         <article class={classes}>{content}</article>
         <div class="page-listing">
+          {fileData.slug === "posts/index" && (
+            <p><a href="/index.xml">Subscribe via RSS</a></p>
+          )}
           {options.showFolderCount && (
             <p>
               {i18n(cfg.locale).pages.folderContent.itemsUnderFolder({

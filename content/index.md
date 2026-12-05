@@ -15,6 +15,12 @@ You can reach out to me at: [email](mailto:ankit@nezubn.com).
 
 ---
 
+## Selected writing
+
+- [[posts/einsum|What is Einsum anyway?]] — Work through a matrix multiplication by following the indices in a NumPy expression.
+- [[posts/liquid_glass|Liquid Glass Buttons]] — Compare SwiftUI’s standard and glass buttons, then try the two-line version.
+- [[posts/research|How to find good research papers?]] — A few places I look for papers on machine learning and systems, from Google Scholar to Hacker News.
+
 I write mostly about engineering, systems, machine learning and apple platform development in the [[posts]] section, and about my encounter with technology in my bi-weekly or monthly [[musings]].
 
 ---
