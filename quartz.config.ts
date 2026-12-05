@@ -25,7 +25,7 @@ const config: QuartzConfig = {
             typography: {
                 header: {
                     name: "Exo 2",
-                    weights: [400],
+                    weights: [400, 700],
                 },
                 body: "Bricolage Grotesque",
                 code: "JetBrains Mono",

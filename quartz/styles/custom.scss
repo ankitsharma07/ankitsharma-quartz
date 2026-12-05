@@ -72,8 +72,10 @@ body.animation-ready #quartz-body {
   @for $i from 1 through 4 {
     @for $j from 1 through 8 {
       & > *:nth-child(#{$i}) > *:nth-child(#{$j}) {
-        animation: var(--animation-name) 2s ease 1 normal backwards;
-        animation-delay: #{0.1 * $j + 0.4 * $i}s;
+        @media all and (prefers-reduced-motion: no-preference) and (min-width: 801px) {
+          animation: var(--animation-name) 2s ease 1 normal backwards;
+          animation-delay: #{0.1 * $j + 0.4 * $i}s;
+        }
       }
     }
   }
@@ -297,4 +299,10 @@ body.animation-ready #quartz-body {
 // Make sure title color inherits the theme color
 .callout[data-callout] .callout-title .callout-title-inner > p {
   color: var(--color) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

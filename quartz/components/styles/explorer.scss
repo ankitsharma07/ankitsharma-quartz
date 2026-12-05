@@ -2,15 +2,6 @@
 
 @media all and ($mobile) {
   .page > #quartz-body {
-    // Shift page position when toggling Explorer on mobile.
-    & > :not(.sidebar.left:has(.explorer)) {
-      transition: transform 300ms ease-in-out;
-    }
-    &.lock-scroll > :not(.sidebar.left:has(.explorer)) {
-      transform: translateX(100dvw);
-      transition: transform 300ms ease-in-out;
-    }
-
     // Sticky top bar (stays in place when scrolling down on mobile).
     .sidebar.left:has(.explorer) {
       box-sizing: border-box;
@@ -224,74 +215,49 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
   color: var(--tertiary);
 }
 
+.sheet-backdrop {
+  display: none;
+}
+
 .explorer {
   @media all and ($mobile) {
-    &.collapsed {
+    &, &.collapsed {
       flex: 0 0 34px;
-
-      & > .explorer-content {
-        transform: translateY(100%);
-        visibility: hidden;
-      }
-      
-      &::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: rgba(0, 0, 0, 0.3);
-        z-index: 99;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 300ms ease, visibility 300ms ease;
-      }
     }
 
-    &:not(.collapsed) {
-      flex: 0 0 34px;
+    .sheet-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      border: 0;
+      background: rgb(0 0 0 / 30%);
+      z-index: 99;
+      transition: opacity 200ms ease, visibility 200ms;
+    }
 
-      & > .explorer-content {
-        transform: translateY(0);
-        visibility: visible;
-      }
-      
-      &::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: rgba(0, 0, 0, 0.3);
-        z-index: 99;
-        opacity: 1;
-        visibility: visible;
-        transition: opacity 300ms ease, visibility 300ms ease;
-      }
+    &.collapsed .sheet-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    &.collapsed > .explorer-content {
+      transform: translateY(100%);
+      visibility: hidden;
     }
 
     .explorer-content {
       box-sizing: border-box;
       z-index: 100;
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      margin-top: 0;
+      inset: auto 0 0;
+      margin: 0;
       background-color: var(--light);
-      width: 100vw;
-      transform: translateY(100%);
-      transition:
-        transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-        visibility 300ms ease,
-        height 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transform: translateY(var(--sheet-offset, 33.333333%));
+      transition: transform 240ms cubic-bezier(.2,.75,.25,1), visibility 240ms;
       overflow: hidden;
       padding: 0;
-      height: 60vh;
-      max-height: 90vh;
-      visibility: hidden;
+      height: 90dvh;
       border-top-left-radius: 16px;
       border-top-right-radius: 16px;
       box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
@@ -299,12 +265,20 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
       flex-direction: column;
       
       &.sheet-full {
-        height: 90vh;
+        --sheet-offset: 0px;
       }
       
+      &.dragging {
+        transition: none;
+      }
+
+      &:not(.sheet-full):not(.dragging) .sheet-content {
+        margin-bottom: 30dvh;
+      }
+
       .sheet-header {
         flex-shrink: 0;
-        padding: 8px 1rem 16px 1rem;
+        height: 36px;
         cursor: grab;
         user-select: none;
         touch-action: none;
@@ -316,7 +290,7 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
         &::before {
           content: '';
           position: absolute;
-          top: 8px;
+          top: 14px;
           left: 50%;
           transform: translateX(-50%);
           width: 36px;
@@ -329,7 +303,7 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
       .sheet-content {
         flex: 1;
         overflow-y: auto;
-        padding: 0 1rem 2rem 1rem;
+        padding: 0 1rem max(1.5rem, env(safe-area-inset-bottom));
         overscroll-behavior: contain;
       }
     }
@@ -366,6 +340,7 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
 
 .mobile-no-scroll {
   @media all and ($mobile) {
+    overflow: hidden;
     overscroll-behavior: none;
   }
 }
@@ -381,5 +356,14 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
     padding: 1rem 0;
     border-top: 1px solid var(--lightgray);
     margin-top: 1rem;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer .explorer-content,
+  .explorer .sheet-backdrop,
+  .explorer .mobile-explorer svg {
+    transition: none;
   }
 }
