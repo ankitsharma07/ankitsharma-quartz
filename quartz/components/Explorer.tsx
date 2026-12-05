@@ -82,6 +82,7 @@ export default ((userOpts?: Partial<Options>) => {
           type="button"
           class="explorer-toggle mobile-explorer hide-until-loaded"
           data-mobile={true}
+          aria-label="Navigation"
           aria-controls={id}
         >
           <svg
@@ -119,7 +120,8 @@ export default ((userOpts?: Partial<Options>) => {
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
-        <div id={id} class="explorer-content" aria-expanded={false} role="group">
+        <button type="button" class="sheet-backdrop" tabIndex={-1} aria-label="Close navigation" />
+        <div id={id} class="explorer-content" role="group">
           <div class="sheet-header"></div>
           <div class="sheet-content">
             <OverflowList class="explorer-ul" />
