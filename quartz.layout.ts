@@ -9,7 +9,7 @@ const recentNotes = [ Component.RecentNotes({
       f.slug!.startsWith("posts/") && f.slug! !== "posts/index" && !f.frontmatter?.noindex,
     linkToMore: "posts/" as SimpleSlug,
     showTags: false,
-    showDate: false,
+    showDate: true,
   }),
 
   Component.RecentNotes({
@@ -18,7 +18,7 @@ const recentNotes = [ Component.RecentNotes({
     filter: (f) => f.slug!.startsWith("musings/"),
     linkToMore: "musings/" as SimpleSlug,
     showTags: false,
-    showDate: false,
+    showDate: true,
   }),
 ]
 
