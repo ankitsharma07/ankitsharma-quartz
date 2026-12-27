@@ -1,8 +1,11 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { ProductHeader } from "./quartz/components/Product"
+import type { QuartzComponent } from "./quartz/components/types"
 import { SimpleSlug } from "./quartz/util/path"
 
-const recentNotes = [ Component.RecentNotes({
+const recentNotes = [
+  Component.RecentNotes({
     title: "posts",
     limit: 4,
     filter: (f) =>
@@ -19,6 +22,15 @@ const recentNotes = [ Component.RecentNotes({
     linkToMore: "musings/" as SimpleSlug,
     showTags: false,
     showDate: true,
+  }),
+
+  Component.RecentNotes({
+    title: "products",
+    filter: (f) =>
+      f.slug!.startsWith("products/") && f.slug !== "products/index" && !f.frontmatter?.noindex,
+    linkToMore: "products/" as SimpleSlug,
+    showTags: false,
+    showDate: false,
   }),
 ]
 
@@ -62,6 +74,12 @@ export const sharedPageComponents: SharedLayout = {
     }),
 }
 
+const outsideProducts = (component: QuartzComponent) =>
+    Component.ConditionalRender({
+        component,
+        condition: ({ fileData }) => !fileData.slug?.startsWith("products/"),
+    })
+
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
     beforeBody: [
@@ -69,21 +87,29 @@ export const defaultContentPageLayout: PageLayout = {
             component: Component.Breadcrumbs(),
             condition: (page) => page.fileData.slug !== "index",
         }),
-        Component.ArticleTitle(),
-        Component.ContentMeta(),
-        Component.TagList(),
+        Component.ConditionalRender({
+            component: ProductHeader,
+            condition: ({ fileData }) => !!fileData.slug?.startsWith("products/"),
+        }),
+        outsideProducts(Component.ArticleTitle()),
+        outsideProducts(Component.ContentMeta()),
+        outsideProducts(Component.TagList()),
     ],
     left: leftSidebar,
     right: [
         Component.TableOfContents(),
-        Component.Graph(),
-        Component.Backlinks(),
+        outsideProducts(Component.Graph()),
+        outsideProducts(Component.Backlinks()),
     ],
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-    beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+    beforeBody: [
+        Component.Breadcrumbs(),
+        Component.ArticleTitle(),
+        outsideProducts(Component.ContentMeta()),
+    ],
     left: leftSidebar,
     right: [],
 }

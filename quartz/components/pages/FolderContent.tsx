@@ -2,6 +2,7 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 
 import style from "../styles/listPage.scss"
 import { PageList, SortFn } from "../PageList"
+import { ProductList } from "../Product"
 import { Root } from "hast"
 import { htmlToJsx } from "../../util/jsx"
 import { i18n } from "../../i18n"
@@ -104,6 +105,15 @@ export default ((opts?: Partial<FolderContentOptions>) => {
         ? fileData.description
         : htmlToJsx(fileData.filePath!, tree)
     ) as ComponentChildren
+
+    if (fileData.slug === "products/index") {
+      return (
+        <div class="popover-hint">
+          <article class={classes}>{content}</article>
+          <ProductList {...listProps} />
+        </div>
+      )
+    }
 
     return (
       <div class="popover-hint">
