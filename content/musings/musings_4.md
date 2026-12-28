@@ -1,6 +1,7 @@
 ---
 title: Musings 4 — Rebuilding my corner of the web
 date: 2025-08-23
+illustration: house
 ---
 
 The summer is finally coming to its end. The days are getting a little less warmer now. To be honest, I despise the heat. In India, it gets extremely hot here in New Delhi. 

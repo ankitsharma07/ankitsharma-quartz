@@ -1,6 +1,7 @@
 ---
 title: How to find good research papers?
 date: 2024-05-11
+illustration: telescope
 tags:
   - ml
 ---

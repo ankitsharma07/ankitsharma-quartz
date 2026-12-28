@@ -1,6 +1,7 @@
 ---
 title: DFS?
 date: 2024-05-14
+illustration: tree
 tags:
   - algorithm
 ---

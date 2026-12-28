@@ -1,6 +1,7 @@
 ---
 title:  What is Einsum anyway?
 date: 2025-07-09
+illustration: matrices
 tags:
   - ml
 ---

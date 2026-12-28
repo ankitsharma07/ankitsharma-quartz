@@ -1,6 +1,7 @@
 ---
 title: til
 date: 2022-02-23
+illustration: steps
 ---
 
 Whatever I end up learning on my day to day exploration. If it seem interesting to me
