@@ -1,6 +1,7 @@
 ---
 title: Musings 3 — Eleven years of watching WWDC
 date: 2025-06-20
+illustration: garden
 ---
 
 June is the most exciting month for me. Every year Apple organises its World

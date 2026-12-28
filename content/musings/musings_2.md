@@ -1,6 +1,7 @@
 ---
 title: Musings 2 — Catching up on coding agents and CUDA
 date: 2025-05-24
+illustration: chip
 ---
 
 Oh man, did I skip a beat or what? I had thought that I would be regular in

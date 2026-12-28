@@ -1,0 +1,44 @@
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.75rem 0 2rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  .accent {
+    stroke: var(--illustration-accent);
+  }
+
+  .solid {
+    fill: var(--illustration-accent);
+  }
+
+  .stone {
+    fill: var(--illustration-stone);
+    stroke: none;
+  }
+
+  .paper {
+    fill: var(--light);
+  }
+
+  .dashed {
+    stroke-dasharray: 1 8;
+  }
+
+  // keep the lines from thinning out when the drawing is scaled down
+  @media (max-width: 560px) {
+    stroke-width: 3;
+  }
+
+  // link previews and search results only need the text
+  .popover &,
+  .search & {
+    display: none;
+  }
+}

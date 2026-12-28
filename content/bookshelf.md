@@ -1,6 +1,7 @@
 ---
 title: bookshelf
 date: 2022-02-21
+illustration: false
 tags: 
   - books
 ---

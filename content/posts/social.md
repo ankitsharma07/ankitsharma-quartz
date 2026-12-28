@@ -1,6 +1,7 @@
 ---
 title: "My social nest"
 date: 2025-09-14
+illustration: wire
 tags:
     - social
 draft: false

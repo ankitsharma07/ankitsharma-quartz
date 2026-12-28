@@ -1,6 +1,7 @@
 ---
 title: Musings 1 — Offline maps and Bloom filters
 date: 2025-01-11
+illustration: map
 ---
 
 It's been a while since I have acquired this domain and thought about consistent

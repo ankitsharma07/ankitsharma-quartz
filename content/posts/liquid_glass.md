@@ -1,6 +1,7 @@
 ---
 title: Liquid Glass Buttons
 date: 2025-09-21
+illustration: glass
 tags:
   - SwiftUI
   - iOS

@@ -94,6 +94,7 @@ export const defaultContentPageLayout: PageLayout = {
         outsideProducts(Component.ArticleTitle()),
         outsideProducts(Component.ContentMeta()),
         outsideProducts(Component.TagList()),
+        outsideProducts(Component.Illustration()),
     ],
     left: leftSidebar,
     right: [
@@ -109,6 +110,7 @@ export const defaultListPageLayout: PageLayout = {
         Component.Breadcrumbs(),
         Component.ArticleTitle(),
         outsideProducts(Component.ContentMeta()),
+        outsideProducts(Component.Illustration()),
     ],
     left: leftSidebar,
     right: [],

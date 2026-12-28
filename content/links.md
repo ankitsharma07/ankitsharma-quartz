@@ -1,6 +1,7 @@
 ---
 title: links
 date: 2024-04-12
+illustration: bridge
 ---
 
 My favorite links to some of the good essays/posts i have read around the internet.
